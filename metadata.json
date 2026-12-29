@@ -1,0 +1,6 @@
+{
+  "name": "Ironworks Auto Care LLC",
+  "description": "Honest diagnostics and warranty-backed auto repair in Denver, CO for SUVs, trucks, and AWD/4WD vehicles. ASE Master Technicians serving Denver since 2016.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

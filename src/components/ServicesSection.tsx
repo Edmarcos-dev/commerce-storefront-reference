@@ -1,0 +1,238 @@
+import { useState } from 'react';
+import { ArrowUpRight, Thermometer, Wind } from 'lucide-react';
+import { CORE_SERVICES, ServiceItem } from '../data/shopData';
+
+interface ServicesSectionProps {
+  onSelectService: (service: ServiceItem) => void;
+}
+
+function ServiceImage({
+  src,
+  alt,
+  fallbackTitle,
+}: {
+  src: string;
+  alt: string;
+  fallbackTitle: string;
+}) {
+  const [failed, setFailed] = useState(false);
+
+  if (failed) {
+    return (
+      <div className="flex h-full w-full items-center justify-center bg-[#1F2937] p-4 text-center">
+        <span className="font-display text-lg font-semibold text-gray-200">{fallbackTitle}</span>
+      </div>
+    );
+  }
+
+  return (
+    <img
+      src={src}
+      alt={alt}
+      referrerPolicy="no-referrer"
+      onError={() => setFailed(true)}
+      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+    />
+  );
+}
+
+export function ServicesSection({ onSelectService }: ServicesSectionProps) {
+  const [engine, brakes, oil, ac] = CORE_SERVICES;
+
+  return (
+    <section
+      id="services"
+      className="bg-white py-20 sm:py-24"
+      aria-labelledby="services-heading"
+    >
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col justify-between gap-6 border-b border-gray-200 pb-8 md:flex-row md:items-end">
+          <div className="max-w-2xl">
+            <p className="text-sm font-semibold text-[#EA580C]">Core Services</p>
+            <h2
+              id="services-heading"
+              className="mt-2 text-balance font-display text-4xl font-bold tracking-tight text-[#111827] sm:text-5xl"
+            >
+              Built for Colorado elevation, snow, and daily miles
+            </h2>
+          </div>
+          <p className="max-w-md text-sm leading-relaxed text-gray-600 sm:text-base">
+            Select any service below to inspect our checklist, warning signs, and typical
+            turnaround time before you book.
+          </p>
+        </div>
+
+        {/* Asymmetric Commercial Bento Grid showcasing all 4 core services + all 4 photo assets */}
+        <div className="mt-12 grid gap-6 lg:grid-cols-12">
+          {/* 01 Engine & Diagnostics (5 cols) */}
+          <article className="group flex flex-col overflow-hidden rounded border border-gray-200 bg-[#F3F4F6] transition-colors hover:border-gray-400 lg:col-span-5">
+            <div className="aspect-[4/3] w-full overflow-hidden bg-[#111827] lg:aspect-auto lg:h-[320px]">
+              {engine.image && (
+                <ServiceImage
+                  src={engine.image}
+                  alt={engine.imageAlt}
+                  fallbackTitle={engine.title}
+                />
+              )}
+            </div>
+            <div className="flex flex-1 flex-col p-6">
+              <div className="flex items-center justify-between text-xs font-medium text-gray-500">
+                <span className="tabular-nums">{engine.number}. Core System</span>
+                <span>{engine.startingPrice}</span>
+              </div>
+              <h3 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#111827]">
+                {engine.title}
+              </h3>
+              <p className="mt-2.5 flex-1 text-sm leading-relaxed text-[#1F2937] sm:text-[15px]">
+                {engine.shortDescription}
+              </p>
+              <button
+                type="button"
+                onClick={() => onSelectService(engine)}
+                className="mt-6 inline-flex min-h-[42px] w-fit items-center gap-1.5 text-sm font-semibold text-[#111827] underline decoration-[#EA580C] decoration-2 underline-offset-4 transition-colors hover:text-[#EA580C] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#EA580C]"
+              >
+                <span>View Service Details</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+          </article>
+
+          {/* 02 Brake & Suspension (7 cols — dual-photo showcase for brakes.jpg + suspension.jpg) */}
+          <article className="group flex flex-col overflow-hidden rounded border border-gray-200 bg-[#F3F4F6] transition-colors hover:border-gray-400 lg:col-span-7">
+            <div className="grid aspect-[16/9] w-full grid-cols-2 gap-px bg-gray-300 lg:aspect-auto lg:h-[320px]">
+              <div className="overflow-hidden bg-[#111827]">
+                {brakes.image && (
+                  <ServiceImage
+                    src={brakes.image}
+                    alt={brakes.imageAlt}
+                    fallbackTitle="Brake Service"
+                  />
+                )}
+              </div>
+              <div className="overflow-hidden bg-[#111827]">
+                {brakes.secondaryImage && (
+                  <ServiceImage
+                    src={brakes.secondaryImage}
+                    alt={brakes.secondaryImageAlt || 'AWD Suspension'}
+                    fallbackTitle="Suspension & Alignment"
+                  />
+                )}
+              </div>
+            </div>
+            <div className="flex flex-1 flex-col p-6">
+              <div className="flex items-center justify-between text-xs font-medium text-gray-500">
+                <span className="tabular-nums">{brakes.number}. Mountain Stopping &amp; Ride</span>
+                <span>{brakes.startingPrice}</span>
+              </div>
+              <h3 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#111827]">
+                {brakes.title}
+              </h3>
+              <p className="mt-2.5 flex-1 text-sm leading-relaxed text-[#1F2937] sm:text-[15px]">
+                {brakes.shortDescription} Coated rotors and anti-seize assembly protect your
+                undercarriage from Colorado winter de-icer.
+              </p>
+              <button
+                type="button"
+                onClick={() => onSelectService(brakes)}
+                className="mt-6 inline-flex min-h-[42px] w-fit items-center gap-1.5 text-sm font-semibold text-[#111827] underline decoration-[#EA580C] decoration-2 underline-offset-4 transition-colors hover:text-[#EA580C] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#EA580C]"
+              >
+                <span>View Service Details</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+          </article>
+
+          {/* 03 Oil & Preventive Care (7 cols horizontal split) */}
+          <article className="group grid overflow-hidden rounded border border-gray-200 bg-[#F3F4F6] transition-colors hover:border-gray-400 sm:grid-cols-12 lg:col-span-7">
+            <div className="aspect-[4/3] overflow-hidden bg-[#111827] sm:col-span-6 sm:aspect-auto sm:h-full">
+              {oil.image && (
+                <ServiceImage
+                  src={oil.image}
+                  alt={oil.imageAlt}
+                  fallbackTitle={oil.title}
+                />
+              )}
+            </div>
+            <div className="flex flex-col p-6 sm:col-span-6">
+              <div className="flex items-center justify-between text-xs font-medium text-gray-500">
+                <span className="tabular-nums">{oil.number}. Severe-Duty Interval</span>
+                <span>{oil.startingPrice}</span>
+              </div>
+              <h3 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#111827]">
+                {oil.title}
+              </h3>
+              <p className="mt-2.5 flex-1 text-sm leading-relaxed text-[#1F2937] sm:text-[15px]">
+                {oil.shortDescription}
+              </p>
+              <p className="mt-4 border-t border-gray-200 pt-3 text-xs font-medium text-gray-600">
+                Typical turnaround: {oil.turnaround}
+              </p>
+              <button
+                type="button"
+                onClick={() => onSelectService(oil)}
+                className="mt-4 inline-flex min-h-[42px] w-fit items-center gap-1.5 text-sm font-semibold text-[#111827] underline decoration-[#EA580C] decoration-2 underline-offset-4 transition-colors hover:text-[#EA580C] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#EA580C]"
+              >
+                <span>View Service Details</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+          </article>
+
+          {/* 04 AC & Heating (5 cols — clean architectural industrial climate plate) */}
+          <article className="group flex flex-col justify-between overflow-hidden rounded border border-[#111827] bg-[#111827] p-6 text-white transition-colors hover:border-[#EA580C] lg:col-span-5">
+            <div>
+              <div className="flex items-center justify-between text-xs font-medium text-gray-400">
+                <span className="tabular-nums">{ac.number}. Climate &amp; Visibility</span>
+                <span className="text-gray-300">{ac.startingPrice}</span>
+              </div>
+              <h3 className="mt-2 font-display text-3xl font-bold tracking-tight text-white">
+                {ac.title}
+              </h3>
+              <p className="mt-2.5 text-sm leading-relaxed text-gray-300 sm:text-[15px]">
+                {ac.shortDescription}
+              </p>
+
+              {/* Clean architectural climate loop visual */}
+              <div
+                aria-hidden="true"
+                className="mt-6 rounded border border-white/10 bg-[#0B101B] p-4"
+              >
+                <div className="grid grid-cols-2 gap-4 text-xs">
+                  <div className="flex flex-col gap-1.5">
+                    <div className="flex items-center gap-1.5 font-semibold text-gray-200">
+                      <Wind className="h-3.5 w-3.5 text-sky-400" />
+                      <span>R-134a / R-1234yf</span>
+                    </div>
+                    <p className="text-gray-400">Weight-based recharge &amp; UV leak check</p>
+                  </div>
+                  <div className="flex flex-col gap-1.5">
+                    <div className="flex items-center gap-1.5 font-semibold text-gray-200">
+                      <Thermometer className="h-3.5 w-3.5 text-[#EA580C]" />
+                      <span>Defrost &amp; Heat</span>
+                    </div>
+                    <p className="text-gray-400">Heater core flush &amp; actuator test</p>
+                  </div>
+                </div>
+                <div className="mt-4 flex items-center gap-2">
+                  <div className="h-1 flex-1 rounded-full bg-gradient-to-r from-sky-400 via-gray-500 to-[#EA580C]" />
+                  <span className="text-[11px] font-medium text-gray-400 tabular-nums">
+                    -10°F to 105°F
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => onSelectService(ac)}
+              className="mt-6 inline-flex min-h-[42px] w-fit items-center gap-1.5 text-sm font-semibold text-white underline decoration-[#EA580C] decoration-2 underline-offset-4 transition-colors hover:text-[#EA580C] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#EA580C]"
+            >
+              <span>View Service Details</span>
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+  );
+}
