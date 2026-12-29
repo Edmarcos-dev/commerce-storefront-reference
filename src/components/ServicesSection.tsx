@@ -2,6 +2,7 @@ import { MouseEvent, useState } from 'react';
 import { ArrowUpRight, Thermometer, Wind } from 'lucide-react';
 import { getServicePageById } from '../data/servicePages';
 import { CORE_SERVICES } from '../data/shopData';
+import { MobileServicesCarousel } from './MobileServicesCarousel';
 
 interface ServicesSectionProps {
   onNavigate: (path: string) => void;
@@ -53,28 +54,30 @@ export function ServicesSection({ onNavigate }: ServicesSectionProps) {
   return (
     <section
       id="services"
-      className="bg-white py-20 sm:py-24"
+      className="overflow-x-clip bg-white py-12 md:py-24"
       aria-labelledby="services-heading"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-6 border-b border-gray-200 pb-8 md:flex-row md:items-end">
+      <div className="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
+        <div className="flex flex-col justify-between gap-3 border-b border-gray-200 pb-5 md:flex-row md:items-end md:gap-6 md:pb-8">
           <div className="max-w-2xl">
-            <p className="text-sm font-semibold text-[#EA580C]">Core Services</p>
+            <p className="text-xs font-semibold text-[#EA580C] md:text-sm">Core Services</p>
             <h2
               id="services-heading"
-              className="mt-2 text-balance font-display text-4xl font-bold tracking-tight text-[#111827] sm:text-5xl"
+              className="mt-1.5 text-balance font-display text-[2rem] font-bold leading-[1.06] tracking-tight text-[#111827] md:mt-2 md:text-5xl"
             >
               Built for Colorado elevation, snow, and daily miles
             </h2>
           </div>
-          <p className="max-w-md text-sm leading-relaxed text-gray-600 sm:text-base">
+          <p className="max-w-md text-xs leading-relaxed text-gray-600 md:text-base">
             Open any service page below for full checklists, Denver driving notes, common
             warning signs, and frequently asked questions.
           </p>
         </div>
 
-        {/* Asymmetric Commercial Bento Grid showcasing all 4 core services + all 4 photo assets */}
-        <div className="mt-12 grid gap-6 lg:grid-cols-12">
+        <MobileServicesCarousel onNavigate={onNavigate} />
+
+        {/* Asymmetric Commercial Bento Grid (tablet & desktop — unchanged) */}
+        <div className="mt-12 hidden gap-6 md:grid lg:grid-cols-12">
           {/* 01 Engine & Diagnostics (5 cols) */}
           <article className="group flex flex-col overflow-hidden rounded border border-gray-200 bg-[#F3F4F6] transition-colors hover:border-gray-400 lg:col-span-5">
             <div className="aspect-[4/3] w-full overflow-hidden bg-[#111827] lg:aspect-auto lg:h-[320px]">
