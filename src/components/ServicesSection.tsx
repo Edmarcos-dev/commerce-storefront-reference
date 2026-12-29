@@ -1,9 +1,10 @@
-import { useState } from 'react';
+import { MouseEvent, useState } from 'react';
 import { ArrowUpRight, Thermometer, Wind } from 'lucide-react';
-import { CORE_SERVICES, ServiceItem } from '../data/shopData';
+import { getServicePageById } from '../data/servicePages';
+import { CORE_SERVICES } from '../data/shopData';
 
 interface ServicesSectionProps {
-  onSelectService: (service: ServiceItem) => void;
+  onNavigate: (path: string) => void;
 }
 
 function ServiceImage({
@@ -36,8 +37,18 @@ function ServiceImage({
   );
 }
 
-export function ServicesSection({ onSelectService }: ServicesSectionProps) {
+export function ServicesSection({ onNavigate }: ServicesSectionProps) {
   const [engine, brakes, oil, ac] = CORE_SERVICES;
+
+  const engineHref = getServicePageById(engine.id)?.path || '/#services';
+  const brakesHref = getServicePageById(brakes.id)?.path || '/#services';
+  const oilHref = getServicePageById(oil.id)?.path || '/#services';
+  const acHref = getServicePageById(ac.id)?.path || '/#services';
+
+  const handleLinkClick = (event: MouseEvent<HTMLAnchorElement>, href: string) => {
+    event.preventDefault();
+    onNavigate(href);
+  };
 
   return (
     <section
@@ -57,8 +68,8 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
             </h2>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-gray-600 sm:text-base">
-            Select any service below to inspect our checklist, warning signs, and typical
-            turnaround time before you book.
+            Open any service page below for full checklists, Denver driving notes, common
+            warning signs, and frequently asked questions.
           </p>
         </div>
 
@@ -86,14 +97,14 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
               <p className="mt-2.5 flex-1 text-sm leading-relaxed text-[#1F2937] sm:text-[15px]">
                 {engine.shortDescription}
               </p>
-              <button
-                type="button"
-                onClick={() => onSelectService(engine)}
+              <a
+                href={engineHref}
+                onClick={(e) => handleLinkClick(e, engineHref)}
                 className="mt-6 inline-flex min-h-[42px] w-fit items-center gap-1.5 text-sm font-semibold text-[#111827] underline decoration-[#EA580C] decoration-2 underline-offset-4 transition-colors hover:text-[#EA580C] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#EA580C]"
               >
                 <span>View Service Details</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </button>
+              </a>
             </div>
           </article>
 
@@ -131,14 +142,14 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                 {brakes.shortDescription} Coated rotors and anti-seize assembly protect your
                 undercarriage from Colorado winter de-icer.
               </p>
-              <button
-                type="button"
-                onClick={() => onSelectService(brakes)}
+              <a
+                href={brakesHref}
+                onClick={(e) => handleLinkClick(e, brakesHref)}
                 className="mt-6 inline-flex min-h-[42px] w-fit items-center gap-1.5 text-sm font-semibold text-[#111827] underline decoration-[#EA580C] decoration-2 underline-offset-4 transition-colors hover:text-[#EA580C] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#EA580C]"
               >
                 <span>View Service Details</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </button>
+              </a>
             </div>
           </article>
 
@@ -167,14 +178,14 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
               <p className="mt-4 border-t border-gray-200 pt-3 text-xs font-medium text-gray-600">
                 Typical turnaround: {oil.turnaround}
               </p>
-              <button
-                type="button"
-                onClick={() => onSelectService(oil)}
+              <a
+                href={oilHref}
+                onClick={(e) => handleLinkClick(e, oilHref)}
                 className="mt-4 inline-flex min-h-[42px] w-fit items-center gap-1.5 text-sm font-semibold text-[#111827] underline decoration-[#EA580C] decoration-2 underline-offset-4 transition-colors hover:text-[#EA580C] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#EA580C]"
               >
                 <span>View Service Details</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </button>
+              </a>
             </div>
           </article>
 
@@ -222,14 +233,14 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
               </div>
             </div>
 
-            <button
-              type="button"
-              onClick={() => onSelectService(ac)}
+            <a
+              href={acHref}
+              onClick={(e) => handleLinkClick(e, acHref)}
               className="mt-6 inline-flex min-h-[42px] w-fit items-center gap-1.5 text-sm font-semibold text-white underline decoration-[#EA580C] decoration-2 underline-offset-4 transition-colors hover:text-[#EA580C] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#EA580C]"
             >
               <span>View Service Details</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </button>
+            </a>
           </article>
         </div>
       </div>

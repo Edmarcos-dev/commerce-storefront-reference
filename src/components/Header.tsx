@@ -1,16 +1,21 @@
-import { useEffect, useState } from 'react';
+import { MouseEvent, useEffect, useState } from 'react';
 import { Menu, Phone, X } from 'lucide-react';
 import { BUSINESS_INFO } from '../data/shopData';
 
+interface HeaderProps {
+  currentPath: string;
+  onNavigate: (path: string) => void;
+}
+
 const NAV_LINKS = [
-  { label: 'Services', href: '#services' },
-  { label: 'Why Us', href: '#why-us' },
-  { label: 'Reviews', href: '#reviews' },
-  { label: 'About', href: '#about' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Services', href: '/#services' },
+  { label: 'Why Us', href: '/#why-us' },
+  { label: 'Reviews', href: '/#reviews' },
+  { label: 'About', href: '/#about' },
+  { label: 'Contact', href: '/#contact' },
 ];
 
-export function Header() {
+export function Header({ currentPath, onNavigate }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -23,11 +28,18 @@ export function Header() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [mobileMenuOpen]);
 
+  const handleNavClick = (event: MouseEvent<HTMLAnchorElement>, href: string) => {
+    event.preventDefault();
+    setMobileMenuOpen(false);
+    onNavigate(href);
+  };
+
   return (
     <header className="sticky top-0 z-40 h-[72px] border-t-[3px] border-t-[#EA580C] border-b border-gray-200 bg-white sm:h-[78px]">
       <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
         <a
-          href="#top"
+          href="/"
+          onClick={(e) => handleNavClick(e, '/')}
           aria-label="Ironworks Auto Care LLC home"
           className="flex shrink-0 items-center gap-2.5 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#EA580C]"
         >
@@ -44,15 +56,23 @@ export function Header() {
           aria-label="Primary navigation"
           className="hidden items-center gap-7 md:flex"
         >
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="shrink-0 whitespace-nowrap text-sm font-semibold text-[#111827] transition-colors hover:text-[#EA580C] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#EA580C]"
-            >
-              {link.label}
-            </a>
-          ))}
+          {NAV_LINKS.map((link) => {
+            const isServicesActive =
+              link.href === '/#services' && currentPath.startsWith('/services/');
+            return (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={(e) => handleNavClick(e, link.href)}
+                aria-current={isServicesActive ? 'page' : undefined}
+                className={`shrink-0 whitespace-nowrap text-sm font-semibold transition-colors hover:text-[#EA580C] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#EA580C] ${
+                  isServicesActive ? 'text-[#EA580C]' : 'text-[#111827]'
+                }`}
+              >
+                {link.label}
+              </a>
+            );
+          })}
         </nav>
 
         <div className="hidden shrink-0 items-center gap-5 md:flex">
@@ -64,7 +84,8 @@ export function Header() {
             <span>{BUSINESS_INFO.phoneDisplay}</span>
           </a>
           <a
-            href="#contact"
+            href="/#contact"
+            onClick={(e) => handleNavClick(e, '/#contact')}
             className="shrink-0 whitespace-nowrap rounded bg-[#EA580C] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#C2410C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EA580C]"
           >
             Book Appointment
@@ -106,7 +127,7 @@ export function Header() {
               <a
                 key={link.href}
                 href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
+                onClick={(e) => handleNavClick(e, link.href)}
                 className="flex min-h-[48px] items-center text-base font-semibold text-[#111827] transition-colors hover:text-[#EA580C]"
               >
                 {link.label}
@@ -122,8 +143,8 @@ export function Header() {
               <span>{BUSINESS_INFO.phoneDisplay}</span>
             </a>
             <a
-              href="#contact"
-              onClick={() => setMobileMenuOpen(false)}
+              href="/#contact"
+              onClick={(e) => handleNavClick(e, '/#contact')}
               className="flex min-h-[46px] items-center justify-center rounded bg-[#EA580C] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#C2410C]"
             >
               Book Appointment

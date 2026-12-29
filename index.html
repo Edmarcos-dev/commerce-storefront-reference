@@ -11,14 +11,20 @@
     <title>Ironworks Auto Care LLC | Denver Auto Repair &amp; Diagnostics</title>
     <meta
       name="description"
-      content="ASE-certified auto repair in Denver, CO for SUVs, trucks, and AWD/4WD vehicles. Transparent estimates, same-day diagnostics, and a 24-month/24,000-mile warranty."
+      content="ASE-certified auto repair in Denver, CO for SUVs, trucks, and AWD/4WD vehicles. Transparent estimates, same-day diagnostics, and a 24-month warranty."
     />
+    <link rel="canonical" href="https://ironworksauto.example/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Ironworks Auto Care LLC" />
+    <meta property="og:url" content="https://ironworksauto.example/" />
     <meta property="og:title" content="Ironworks Auto Care LLC | Denver Auto Repair &amp; Diagnostics" />
     <meta
       property="og:description"
-      content="Honest diagnostics and warranty-backed repair for Toyota, Subaru, Ford, Jeep, and Honda SUVs &amp; trucks at 1420 S Broadway, Denver, CO."
+      content="ASE-certified auto repair in Denver, CO for SUVs, trucks, and AWD/4WD vehicles. Transparent estimates, same-day diagnostics, and a 24-month warranty."
+    />
+    <meta
+      property="og:image"
+      content="https://ironworksauto.example/src/assets/images/hero_4runner_open_1798483471940.jpg"
     />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Ironworks Auto Care LLC | Denver Auto Repair &amp; Diagnostics" />
@@ -26,17 +32,25 @@
       name="twitter:description"
       content="Transparent estimates, same-day diagnostics, and warranty-backed repairs in Denver, CO. Book your appointment today."
     />
+    <meta
+      name="twitter:image"
+      content="https://ironworksauto.example/src/assets/images/hero_4runner_open_1798483471940.jpg"
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <script type="application/ld+json">
+    <script id="route-jsonld" type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "AutoRepair",
+        "@id": "https://ironworksauto.example/#autorepair",
         "name": "Ironworks Auto Care LLC",
+        "url": "https://ironworksauto.example/",
+        "image": "https://ironworksauto.example/src/assets/images/hero_4runner_open_1798483471940.jpg",
+        "logo": "https://ironworksauto.example/assets/aistudio/Gemini_Generated_Image_42c9dad41b90519a_614b193f.jpeg",
         "description": "Honest diagnostics. Built to keep you moving. ASE-certified independent auto repair shop in Denver, Colorado specializing in SUVs, trucks, and AWD/4WD vehicles.",
         "slogan": "Honest diagnostics. Built to keep you moving.",
         "foundingDate": "2016",
@@ -70,10 +84,13 @@
             "closes": "14:00"
           }
         ],
-        "areaServed": {
-          "@type": "City",
-          "name": "Denver"
-        },
+        "areaServed": [
+          { "@type": "City", "name": "Denver" },
+          { "@type": "Neighborhood", "name": "South Broadway" },
+          { "@type": "Neighborhood", "name": "Wash Park" },
+          { "@type": "Neighborhood", "name": "Platt Park" },
+          { "@type": "Neighborhood", "name": "Baker" }
+        ],
         "hasOfferCatalog": {
           "@type": "OfferCatalog",
           "name": "Automotive Repair Services",
@@ -82,28 +99,32 @@
               "@type": "Offer",
               "itemOffered": {
                 "@type": "Service",
-                "name": "Engine & Diagnostics"
+                "name": "Engine & Diagnostics",
+                "url": "https://ironworksauto.example/services/engine-diagnostics-denver"
               }
             },
             {
               "@type": "Offer",
               "itemOffered": {
                 "@type": "Service",
-                "name": "Brake & Suspension"
+                "name": "Brake & Suspension",
+                "url": "https://ironworksauto.example/services/brake-suspension-denver"
               }
             },
             {
               "@type": "Offer",
               "itemOffered": {
                 "@type": "Service",
-                "name": "Oil & Preventive Care"
+                "name": "Oil & Preventive Care",
+                "url": "https://ironworksauto.example/services/oil-change-preventive-care-denver"
               }
             },
             {
               "@type": "Offer",
               "itemOffered": {
                 "@type": "Service",
-                "name": "AC & Heating"
+                "name": "AC & Heating",
+                "url": "https://ironworksauto.example/services/ac-heating-repair-denver"
               }
             }
           ]
