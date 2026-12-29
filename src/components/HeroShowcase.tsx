@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { ArrowRight, Eye, EyeOff, LayoutGrid, Pause, Play } from 'lucide-react';
 import { BUSINESS_INFO, HERO_ASSETS, INSPECTION_POINTS } from '../data/shopData';
 import { nextInspectionIndex } from '../utils/booking';
+import { MobileHeroCarousel } from './MobileHeroCarousel';
 
 type ShowcaseMode = 'closed' | 'overview' | 'tour';
 
@@ -62,30 +63,32 @@ export function HeroShowcase() {
       className="relative overflow-hidden bg-[#111827] text-white"
       aria-labelledby="hero-heading"
     >
-      <div className="mx-auto max-w-7xl px-4 pb-12 pt-10 sm:px-6 lg:px-8 lg:pb-16 lg:pt-14">
-        <div className="grid items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
+      <div className="mx-auto max-w-7xl px-4 pb-8 pt-6 md:px-6 md:pb-12 md:pt-10 lg:px-8 lg:pb-16 lg:pt-14">
+        <div className="flex flex-col md:grid md:items-stretch md:gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="flex flex-col justify-center lg:col-span-5">
-            <p className="text-sm font-medium tracking-wide text-gray-300">
+            <p className="text-xs font-medium tracking-wide text-gray-300 md:text-sm">
               {BUSINESS_INFO.cityStateZip}
-              <span className="mx-2 text-gray-500" aria-hidden="true">
-                ·
+              <span className="hidden md:inline">
+                <span className="mx-2 text-gray-500" aria-hidden="true">
+                  ·
+                </span>
+                SUVs, Trucks &amp; AWD/4WD
               </span>
-              SUVs, Trucks &amp; AWD/4WD
             </p>
 
             <h1
               id="hero-heading"
-              className="mt-4 text-balance font-display text-[clamp(2.75rem,5vw,4.35rem)] font-bold leading-[0.98] tracking-tight text-white"
+              className="mt-2 text-balance font-display text-[2.05rem] font-bold leading-[1.02] tracking-tight text-white md:mt-4 md:text-[clamp(2.75rem,5vw,4.35rem)] md:leading-[0.98]"
             >
               Reliable auto repair without the guesswork.
             </h1>
 
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-gray-300 sm:text-lg">
+            <p className="hidden md:mt-5 md:block md:max-w-xl md:text-lg md:leading-relaxed md:text-gray-300">
               ASE-certified mechanics in Denver providing transparent estimates, same-day
               diagnostics, and warranty-backed repairs for SUVs, trucks, and AWD vehicles.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+            <div className="hidden md:mt-8 md:flex md:flex-wrap md:items-center md:gap-3.5">
               <a
                 href="#contact"
                 className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded bg-[#EA580C] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#C2410C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EA580C]"
@@ -102,7 +105,25 @@ export function HeroShowcase() {
             </div>
           </div>
 
-          <div className="flex flex-col overflow-hidden rounded border border-white/15 bg-[#0B101B] lg:col-span-7">
+          <MobileHeroCarousel />
+
+          <div className="mt-5 flex flex-col gap-3 md:hidden">
+            <a
+              href="#contact"
+              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 whitespace-nowrap rounded bg-[#EA580C] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#C2410C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EA580C]"
+            >
+              <span>Book an Appointment</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+            <a
+              href="#services"
+              className="inline-flex min-h-[48px] w-full items-center justify-center whitespace-nowrap rounded border border-white/25 px-6 py-3 text-sm font-semibold text-white transition-colors hover:border-white/50 hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              Explore Services
+            </a>
+          </div>
+
+          <div className="hidden overflow-hidden rounded border border-white/15 bg-[#0B101B] md:flex md:flex-col lg:col-span-7">
             <div
               className="relative aspect-[16/10] w-full flex-1 overflow-hidden bg-[#182132] lg:aspect-auto lg:min-h-[360px]"
               data-testid="hero-vehicle-stage"
@@ -359,7 +380,7 @@ export function HeroShowcase() {
       </div>
 
       {/* Full-width trust strip anchored across the bottom of the Hero */}
-      <div className="border-t border-white/10 bg-[#0B101B]">
+      <div className="hidden border-t border-white/10 bg-[#0B101B] md:block">
         <div className="mx-auto grid max-w-7xl divide-y divide-white/10 px-4 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:px-6 lg:px-8">
           <div className="flex items-center justify-center gap-2.5 py-4 text-xs font-semibold tracking-wide text-gray-200 sm:justify-start sm:pr-6 sm:text-sm">
             <span className="h-2 w-2 shrink-0 bg-[#EA580C]" aria-hidden="true" />

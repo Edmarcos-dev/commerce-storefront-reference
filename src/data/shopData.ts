@@ -256,7 +256,7 @@ export const CONVENIENCE_ITEMS = [
     id: 'dvi',
     index: '01',
     title: 'Digital Vehicle Inspections',
-    description: 'High-resolution photos and clear red/yellow/green notes sent straight to your phone so you see exactly what we see.',
+    description: 'High-res photos and clear red/yellow/green notes sent to your phone so you see what we see.',
   },
   {
     id: 'estimates',
