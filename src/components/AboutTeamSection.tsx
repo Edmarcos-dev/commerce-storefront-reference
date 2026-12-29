@@ -1,4 +1,25 @@
-import { BUSINESS_INFO, TEAM_MEMBERS } from '../data/shopData';
+import { useState } from 'react';
+import { BUSINESS_INFO, TEAM_MEMBERS, TeamMember } from '../data/shopData';
+
+function TeamPortrait({ member }: { member: TeamMember }) {
+  const [failed, setFailed] = useState(false);
+
+  return (
+    <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded border border-gray-200 bg-[#111827] font-display text-xl font-bold tracking-wide text-white">
+      {failed ? (
+        <span aria-hidden="true">{member.initials}</span>
+      ) : (
+        <img
+          src={member.photo}
+          alt={member.photoAlt}
+          referrerPolicy="no-referrer"
+          onError={() => setFailed(true)}
+          className="h-full w-full scale-[1.4] origin-[50%_15%] object-cover object-top"
+        />
+      )}
+    </div>
+  );
+}
 
 export function AboutTeamSection() {
   return (
@@ -69,15 +90,10 @@ export function AboutTeamSection() {
               {TEAM_MEMBERS.map((member) => (
                 <article
                   key={member.id}
-                  className="flex flex-col gap-5 rounded border border-gray-200 bg-white p-6 sm:flex-row sm:items-start"
+                  className="flex items-start gap-4 rounded border border-gray-200 bg-white p-5 sm:gap-5 sm:p-6"
                 >
-                  <div
-                    aria-hidden="true"
-                    className="flex h-16 w-16 shrink-0 items-center justify-center rounded bg-[#111827] font-display text-2xl font-bold tracking-wide text-white"
-                  >
-                    {member.initials}
-                  </div>
-                  <div className="flex-1">
+                  <TeamPortrait member={member} />
+                  <div className="min-w-0 flex-1">
                     <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
                       <h3 className="font-display text-2xl font-bold tracking-tight text-[#111827]">
                         {member.name}
@@ -89,7 +105,7 @@ export function AboutTeamSection() {
                     <p className="mt-0.5 text-sm font-semibold text-[#EA580C]">
                       {member.role}
                     </p>
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#1F2937]">
+                    <p className="mt-3 text-sm leading-relaxed text-[#1F2937]">
                       {member.bio}
                     </p>
                     <p className="mt-3 border-t border-gray-200 pt-2.5 text-xs text-gray-600">

@@ -44,6 +44,8 @@ export interface TeamMember {
   id: string;
   name: string;
   initials: string;
+  photo: string;
+  photoAlt: string;
   role: string;
   credentials: string;
   bio: string;
@@ -317,6 +319,8 @@ export const TEAM_MEMBERS: TeamMember[] = [
     id: 'marcus',
     name: 'Marcus Callahan',
     initials: 'MC',
+    photo: '/src/assets/images/team_marcus_1798566292418.jpg',
+    photoAlt: 'Portrait of Marcus Callahan, Owner and ASE Master Technician at Ironworks Auto Care LLC',
     role: 'Owner & ASE Master Technician',
     credentials: 'ASE Master · L1 Advanced Engine',
     focus: 'Toyota & Ford 4WD platforms, drivetrain rebuilds',
@@ -326,6 +330,8 @@ export const TEAM_MEMBERS: TeamMember[] = [
     id: 'elena',
     name: 'Elena Morales',
     initials: 'EM',
+    photo: '/src/assets/images/team_elena_1798566291292.jpg',
+    photoAlt: 'Portrait of Elena Morales, Service Advisor holding a digital service tablet at Ironworks Auto Care LLC',
     role: 'Service Advisor',
     credentials: 'ASE Service Consultant · C1',
     focus: 'Written estimates, scheduling, warranty claims',
@@ -335,6 +341,8 @@ export const TEAM_MEMBERS: TeamMember[] = [
     id: 'trevor',
     name: 'Trevor Brooks',
     initials: 'TB',
+    photo: '/src/assets/images/team_trevor_1798566291043.jpg',
+    photoAlt: 'Portrait of Trevor Brooks, Lead Diagnostics Specialist beside an open SUV hood at Ironworks Auto Care LLC',
     role: 'Lead Diagnostics Specialist',
     credentials: 'ASE Master · Electrical & HVAC',
     focus: 'Oscilloscope tracing, CAN-bus faults, Subaru AWD',
