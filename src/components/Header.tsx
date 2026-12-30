@@ -47,6 +47,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
             <img
               src={BUSINESS_INFO.logoUrl}
               alt="Ironworks Auto Care — Est. 2016 Denver, CO"
+              decoding="async"
               className="h-full w-full scale-[1.68] object-contain brightness-[1.03] mix-blend-multiply"
             />
           </span>

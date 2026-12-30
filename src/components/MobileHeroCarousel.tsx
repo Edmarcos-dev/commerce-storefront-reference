@@ -151,6 +151,8 @@ export function MobileHeroCarousel() {
                       src={point.image}
                       alt={point.imageAlt}
                       loading={index === 0 ? 'eager' : 'lazy'}
+                      fetchPriority={index === 0 ? 'high' : 'low'}
+                      decoding="async"
                       referrerPolicy="no-referrer"
                       onError={() =>
                         setFailedImages((prev) => ({ ...prev, [point.id]: true }))

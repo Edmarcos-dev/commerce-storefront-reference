@@ -3,10 +3,12 @@ import { ArrowRight, Eye, EyeOff, LayoutGrid, Pause, Play } from 'lucide-react';
 import { BUSINESS_INFO, HERO_ASSETS, INSPECTION_POINTS } from '../data/shopData';
 import { nextInspectionIndex } from '../utils/booking';
 import { MobileHeroCarousel } from './MobileHeroCarousel';
+import { useIsDesktop } from '../hooks/useIsDesktop';
 
 type ShowcaseMode = 'closed' | 'overview' | 'tour';
 
 export function HeroShowcase() {
+  const isDesktop = useIsDesktop();
   const [mode, setMode] = useState<ShowcaseMode>('closed');
   const [isAutoPlaying, setIsAutoPlaying] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -105,7 +107,7 @@ export function HeroShowcase() {
             </div>
           </div>
 
-          <MobileHeroCarousel />
+          {!isDesktop && <MobileHeroCarousel />}
 
           <div className="mt-5 flex flex-col gap-3 md:hidden">
             <a
@@ -123,6 +125,7 @@ export function HeroShowcase() {
             </a>
           </div>
 
+          {isDesktop && (
           <div className="hidden overflow-hidden rounded border border-white/15 bg-[#0B101B] md:flex md:flex-col lg:col-span-7">
             <div
               className="relative aspect-[16/10] w-full flex-1 overflow-hidden bg-[#182132] lg:aspect-auto lg:min-h-[360px]"
@@ -136,6 +139,8 @@ export function HeroShowcase() {
                 <img
                   src={HERO_ASSETS.closed}
                   alt="Charcoal gray Toyota 4Runner parked inside Ironworks Auto Care repair bay in Denver with hood closed"
+                  fetchPriority="high"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                   onError={() => markImageFailed('closed')}
                   className={`absolute inset-0 h-full w-full scale-[1.1] object-cover object-[38%_center] transition-opacity duration-500 ${
@@ -159,6 +164,8 @@ export function HeroShowcase() {
                 <img
                   src={HERO_ASSETS.open}
                   alt="Charcoal gray Toyota 4Runner with hood open under inspection light inside Ironworks Auto Care Denver service bay"
+                  loading="lazy"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                   onError={() => markImageFailed('open')}
                   className={`absolute inset-0 h-full w-full scale-[1.14] object-cover object-[46%_center] transition-opacity duration-500 ${
@@ -185,6 +192,8 @@ export function HeroShowcase() {
                     key={point.id}
                     src={point.image}
                     alt={point.imageAlt}
+                    loading="lazy"
+                    decoding="async"
                     referrerPolicy="no-referrer"
                     onError={() => markImageFailed(point.id)}
                     className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${
@@ -376,6 +385,7 @@ export function HeroShowcase() {
               </div>
             </div>
           </div>
+          )}
         </div>
       </div>
 

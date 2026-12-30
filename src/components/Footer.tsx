@@ -28,6 +28,8 @@ export function Footer({ onOpenLegal, onNavigate }: FooterProps) {
               <img
                 src={BUSINESS_INFO.logoUrl}
                 alt="Ironworks Auto Care LLC logo"
+                loading="lazy"
+                decoding="async"
                 className="h-full w-full scale-[1.52] object-contain brightness-[1.03] mix-blend-multiply"
               />
             </a>

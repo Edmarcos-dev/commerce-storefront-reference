@@ -19,6 +19,8 @@ function TeamPortrait({ member }: { member: TeamMember }) {
         <img
           src={member.photo}
           alt={member.photoAlt}
+          loading="lazy"
+          decoding="async"
           referrerPolicy="no-referrer"
           onError={() => setFailed(true)}
           className="h-full w-full scale-[1.4] origin-[50%_15%] object-cover object-top"
@@ -134,6 +136,8 @@ export function AboutTeamSection() {
                 <img
                   src={BUSINESS_INFO.logoUrl}
                   alt="Ironworks Auto Care LLC official emblem — Est. 2016 Denver, CO"
+                  loading="lazy"
+                  decoding="async"
                   className="h-full w-full scale-[1.32] object-contain brightness-[1.03] mix-blend-multiply"
                 />
               </div>

@@ -78,17 +78,17 @@ export const SERVICE_PAGES: ServicePageContent[] = [
     ],
     gallery: [
       {
-        src: '/src/assets/images/tour_obd_scan_1798563477110.jpg',
+        src: '/src/assets/images/tour_obd_scan_1798563477110.webp',
         alt: 'Technician inspecting live OBD-II diagnostic waveform data beside an SUV engine bay in Denver',
         caption: 'Live bidirectional scanning and freeze-frame analysis',
       },
       {
-        src: '/src/assets/images/tour_air_intake_1798563477122.jpg',
+        src: '/src/assets/images/tour_air_intake_1798563477122.webp',
         alt: 'Mechanic inspecting a V6 SUV air intake duct and mass airflow sensor',
         caption: 'Altitude airflow, MAF sensor, and vacuum boot inspection',
       },
       {
-        src: '/src/assets/images/tour_ignition_coils_1798563476500.jpg',
+        src: '/src/assets/images/tour_ignition_coils_1798563476500.webp',
         alt: 'Technician testing coil-on-plug ignition coils and wiring harness on a V6 SUV engine',
         caption: 'Secondary ignition coil and cold-start waveform testing',
       },
@@ -163,12 +163,12 @@ export const SERVICE_PAGES: ServicePageContent[] = [
     ],
     gallery: [
       {
-        src: '/src/assets/images/brakes_service_1798483473244.jpg',
+        src: '/src/assets/images/brakes_service_1798483473244.webp',
         alt: 'New ventilated steel brake rotor and heavy-duty caliper mounted on a 4WD SUV hub',
         caption: 'Coated ventilated rotors and ceramic brake pad assemblies',
       },
       {
-        src: '/src/assets/images/suspension_awd_1798483473409.jpg',
+        src: '/src/assets/images/suspension_awd_1798483473409.webp',
         alt: 'Upgraded coilover shock absorber and control arm on an AWD SUV lift',
         caption: 'Shocks, coilovers, struts, and AWD control arm service',
       },
@@ -243,12 +243,12 @@ export const SERVICE_PAGES: ServicePageContent[] = [
     ],
     gallery: [
       {
-        src: '/src/assets/images/oil_change_1798483474672.jpg',
+        src: '/src/assets/images/oil_change_1798483474672.webp',
         alt: 'Fresh full synthetic motor oil poured into an SUV engine at Ironworks Auto Care',
         caption: 'OEM-spec full synthetic oil and filter service',
       },
       {
-        src: '/src/assets/images/tour_battery_cooling_1798563478931.jpg',
+        src: '/src/assets/images/tour_battery_cooling_1798563478931.webp',
         alt: 'Mechanic testing an SUV battery with a digital load tester beside the coolant tank',
         caption: 'Digital CCA battery load and cooling-system inspection',
       },

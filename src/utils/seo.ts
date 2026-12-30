@@ -7,7 +7,7 @@ export const HOME_SEO = {
   title: 'Ironworks Auto Care LLC | Denver Auto Repair & Diagnostics',
   description:
     'ASE-certified auto repair in Denver, CO for SUVs, trucks, and AWD/4WD vehicles. Transparent estimates, same-day diagnostics, and a 24-month warranty.',
-  ogImagePath: '/src/assets/images/hero_4runner_open_1798483471940.jpg',
+  ogImagePath: '/src/assets/images/hero_4runner_open_1798483471940.webp',
   path: '/',
 } as const;
 

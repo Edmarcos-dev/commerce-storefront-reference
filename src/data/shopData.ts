@@ -55,7 +55,7 @@ export interface TeamMember {
 export const BUSINESS_INFO = {
   name: 'Ironworks Auto Care LLC',
   shortName: 'Ironworks Auto Care',
-  logoUrl: '/assets/aistudio/Gemini_Generated_Image_42c9dad41b90519a_614b193f.jpeg',
+  logoUrl: '/assets/aistudio/Gemini_Generated_Image_42c9dad41b90519a_614b193f.webp',
   tagline: 'Honest diagnostics. Built to keep you moving.',
   address: '1420 S Broadway, Denver, CO 80210, USA',
   street: '1420 S Broadway',
@@ -80,8 +80,8 @@ export const BUSINESS_INFO = {
 };
 
 export const HERO_ASSETS = {
-  closed: '/src/assets/images/hero_4runner_closed_1798483472805.jpg',
-  open: '/src/assets/images/hero_4runner_open_1798483471940.jpg',
+  closed: '/src/assets/images/hero_4runner_closed_1798483472805.webp',
+  open: '/src/assets/images/hero_4runner_open_1798483471940.webp',
 };
 
 export const INSPECTION_POINTS: InspectionPoint[] = [
@@ -92,7 +92,7 @@ export const INSPECTION_POINTS: InspectionPoint[] = [
     title: 'Computerized Engine Scanning',
     summary: 'Factory-level live sensor telemetry before a single bolt is turned.',
     detail: 'We pull freeze-frame data, fuel trims, and misfire counters under load to isolate the root fault instead of swapping parts blindly.',
-    image: '/src/assets/images/tour_obd_scan_1798563477110.jpg',
+    image: '/src/assets/images/tour_obd_scan_1798563477110.webp',
     imageAlt: 'Technician holding a digital OBD-II diagnostic tablet showing live waveform data beside a dark SUV engine bay',
     imageClass: 'object-center',
     x: 49,
@@ -105,7 +105,7 @@ export const INSPECTION_POINTS: InspectionPoint[] = [
     title: 'Altitude Fuel & Airflow Check',
     summary: 'Calibrated for Denver’s 5,280 ft air density and I-70 climbs.',
     detail: 'Vacuum leaks and fouled mass airflow sensors hurt power fast at elevation. We smoke-test intake boots and clean sensors to spec.',
-    image: '/src/assets/images/tour_air_intake_1798563477122.jpg',
+    image: '/src/assets/images/tour_air_intake_1798563477122.webp',
     imageAlt: 'Close-up of a mechanic in dark nitrile gloves inspecting an SUV V6 air intake duct and mass airflow sensor',
     imageClass: 'object-center',
     x: 59,
@@ -118,7 +118,7 @@ export const INSPECTION_POINTS: InspectionPoint[] = [
     title: 'Coils, Plugs & Cold-Start Health',
     summary: 'Zero-hesitation starts on sub-freezing Front Range mornings.',
     detail: 'We scope secondary ignition waveforms and inspect spark plugs for wear so cold starts and highway passing stay crisp.',
-    image: '/src/assets/images/tour_ignition_coils_1798563476500.jpg',
+    image: '/src/assets/images/tour_ignition_coils_1798563476500.webp',
     imageAlt: 'Technician testing coil-on-plug ignition coils and wiring harness on a modern V6 SUV engine with an inspection probe',
     imageClass: 'scale-[1.14] object-[22%_center]',
     x: 68,
@@ -131,7 +131,7 @@ export const INSPECTION_POINTS: InspectionPoint[] = [
     title: 'Winter Load & Thermal Protection',
     summary: 'Cold-cranking amp tests plus pressure checks on hoses and radiators.',
     detail: 'Colorado winters kill marginal batteries and summer traffic cooks weak thermostats. Every visit includes a digital test printout.',
-    image: '/src/assets/images/tour_battery_cooling_1798563478931.jpg',
+    image: '/src/assets/images/tour_battery_cooling_1798563478931.webp',
     imageAlt: 'Mechanic clamping digital battery tester leads onto an SUV battery next to the coolant expansion tank and radiator hose',
     imageClass: 'object-center',
     x: 78,
@@ -146,7 +146,7 @@ export const CORE_SERVICES: ServiceItem[] = [
     title: 'Engine & Diagnostics',
     shortDescription:
       'Computerized scanning, check-engine lights, misfires, electrical faults, and ignition coils.',
-    image: '/src/assets/images/engine_bay_1798483473565.jpg',
+    image: '/src/assets/images/engine_bay_1798483473565.webp',
     imageAlt: 'ASE technician running digital engine diagnostics on an SUV engine bay at Ironworks Auto Care in Denver',
     assetLabel: 'engine-bay.jpg',
     turnaround: 'Same-day results in most cases',
@@ -173,8 +173,8 @@ export const CORE_SERVICES: ServiceItem[] = [
     title: 'Brake & Suspension',
     shortDescription:
       'Ceramic pads, rotors, shocks, coilover springs, struts, and precision AWD/4WD alignments.',
-    image: '/src/assets/images/brakes_service_1798483473244.jpg',
-    secondaryImage: '/src/assets/images/suspension_awd_1798483473409.jpg',
+    image: '/src/assets/images/brakes_service_1798483473244.webp',
+    secondaryImage: '/src/assets/images/suspension_awd_1798483473409.webp',
     imageAlt: 'New ventilated steel brake rotor and heavy-duty caliper installed on a 4WD SUV hub',
     secondaryImageAlt: 'Upgraded coilover shock absorber and suspension control arm on an AWD SUV on a hydraulic lift',
     assetLabel: 'brakes.jpg · suspension.jpg',
@@ -202,7 +202,7 @@ export const CORE_SERVICES: ServiceItem[] = [
     title: 'Oil & Preventive Care',
     shortDescription:
       'Full synthetic oil changes, transmission and differential fluids, battery tests, and winter readiness checkups.',
-    image: '/src/assets/images/oil_change_1798483474672.jpg',
+    image: '/src/assets/images/oil_change_1798483474672.webp',
     imageAlt: 'Fresh golden-amber full synthetic motor oil poured through a stainless funnel into an SUV engine',
     assetLabel: 'oil-change.jpg',
     turnaround: '45–75 min by appointment',
@@ -319,7 +319,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     id: 'marcus',
     name: 'Marcus Callahan',
     initials: 'MC',
-    photo: '/src/assets/images/team_marcus_1798566292418.jpg',
+    photo: '/src/assets/images/team_marcus_1798566292418.webp',
     photoAlt: 'Portrait of Marcus Callahan, Owner and ASE Master Technician at Ironworks Auto Care LLC',
     role: 'Owner & ASE Master Technician',
     credentials: 'ASE Master · L1 Advanced Engine',
@@ -330,7 +330,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     id: 'elena',
     name: 'Elena Morales',
     initials: 'EM',
-    photo: '/src/assets/images/team_elena_1798566291292.jpg',
+    photo: '/src/assets/images/team_elena_1798566291292.webp',
     photoAlt: 'Portrait of Elena Morales, Service Advisor holding a digital service tablet at Ironworks Auto Care LLC',
     role: 'Service Advisor',
     credentials: 'ASE Service Consultant · C1',
@@ -341,7 +341,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     id: 'trevor',
     name: 'Trevor Brooks',
     initials: 'TB',
-    photo: '/src/assets/images/team_trevor_1798566291043.jpg',
+    photo: '/src/assets/images/team_trevor_1798566291043.webp',
     photoAlt: 'Portrait of Trevor Brooks, Lead Diagnostics Specialist beside an open SUV hood at Ironworks Auto Care LLC',
     role: 'Lead Diagnostics Specialist',
     credentials: 'ASE Master · Electrical & HVAC',
